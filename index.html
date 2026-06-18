@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberWitch: Magical Defense Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Full Viewport Dark Academy Canvas Background */
+        .magic-academy-bg {
+            background: radial-gradient(circle at 50% 30%, #17153b 0%, #0f172a 70%, #020617 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Flickering Wall Lamp Animation */
+        @keyframes lampFlicker {
+            0%, 100% { opacity: 0.9; transform: scale(1); filter: drop-shadow(0 0 14px #d97706); }
+            50% { opacity: 0.5; transform: scale(0.96); filter: drop-shadow(0 0 5px #b45309); }
+            75% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 18px #f59e0b); }
+        }
+        .magical-lamp {
+            animation: lampFlicker 3s infinite alternate ease-in-out;
+        }
+
+        /* Twinkling Star Keyframes */
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .magical-star {
+            position: absolute;
+            background-color: rgba(253, 230, 138, 0.8);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: starTwinkle 4s infinite ease-in-out;
+        }
+
+        /* Custom rich parchment text wrapper glow */
+        .parchment-glow {
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(217, 119, 6, 0.05);
+        }
+    </style>
+</head>
+<body class="magic-academy-bg text-amber-100 min-h-screen flex flex-col justify-between font-serif relative">
+
+    <div id="starfield-container" class="absolute inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <div class="absolute top-28 left-4 z-20 pointer-events-none hidden lg:flex flex-col items-center">
+        <div class="w-1 h-8 bg-slate-800 rounded"></div>
+        <div class="w-6 h-6 bg-amber-500 rounded-full magical-lamp flex items-center justify-center text-xs">🕯️</div>
+    </div>
+    <div class="absolute top-28 right-4 z-20 pointer-events-none hidden lg:flex flex-col items-center">
+        <div class="w-1 h-8 bg-slate-800 rounded"></div>
+        <div class="w-6 h-6 bg-amber-500 rounded-full magical-lamp flex items-center justify-center text-xs">🕯️</div>
+    </div>
+
+    <div class="absolute top-0 left-0 w-32 h-32 opacity-35 pointer-events-none z-20">
+        <svg class="w-full h-full fill-none stroke-amber-700/70 stroke-[1.5]" viewBox="0 0 100 100">
+            <path d="M0,0 L100,0 M0,0 L0,100 M0,0 L80,80" />
+            <path d="M25,0 Q20,20 0,25 M50,0 Q40,40 0,50 M75,0 Q60,60 0,75 M95,0 Q80,80 0,95" />
+            <line x1="45" y1="45" x2="45" y2="75" />
+            <circle cx="45" cy="77" r="3" class="fill-amber-800" />
+            <path d="M42,75 Q40,73 40,77 M42,77 Q39,77 40,80 M48,75 Q50,73 50,77 M48,77 Q51,77 50,80" class="stroke-amber-800" />
+        </svg>
+    </div>
+
+    <div class="absolute top-0 right-0 w-32 h-32 opacity-35 pointer-events-none z-20 scale-x-[-1]">
+        <svg class="w-full h-full fill-none stroke-amber-700/70 stroke-[1.5]" viewBox="0 0 100 100">
+            <path d="M0,0 L100,0 M0,0 L0,100 M0,0 L80,80" />
+            <path d="M25,0 Q20,20 0,25 M50,0 Q40,40 0,50 M75,0 Q60,60 0,75 M95,0 Q80,80 0,95" />
+            <line x1="50" y1="50" x2="50" y2="80" />
+            <circle cx="50" cy="82" r="3" class="fill-amber-800" />
+            <path d="M47,80 Q45,78 45,82 M47,82 Q44,82 45,85 M53,80 Q55,78 55,82 M53,82 Q56,82 55,85" class="stroke-amber-800" />
+        </svg>
+    </div>
+
+    <div class="w-full flex-1 flex flex-col p-4 sm:p-6 md:p-8 max-w-7xl mx-auto relative z-10">
+        
+        <header class="w-full bg-slate-950/85 border-2 border-amber-600/40 rounded-2xl p-4 md:p-6 mb-6 flex flex-col md:flex-row justify-between items-center gap-4 shadow-2xl">
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-3">
+                    <span class="text-3xl">🔮</span>
+                    <h1 class="text-3xl md:text-4xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-100 to-amber-500">CYBERWITCH</h1>
+                </div>
+                <p class="text-xs uppercase font-bold tracking-widest text-amber-500/80 mt-1 pl-1">Magical Defense Academy</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-3 w-full md:w-auto">
+                <div class="bg-slate-900/90 border border-amber-600/30 px-5 py-2 rounded-xl text-center shadow-inner min-w-[120px]">
+                    <span class="text-[9px] text-amber-500 block font-bold uppercase tracking-wide">Wizard Rank</span>
+                    <span id="wizard-rank" class="text-sm font-black text-white">Muggle 🎒</span>
+                </div>
+                <div class="bg-slate-900/90 border border-amber-600/30 px-5 py-2 rounded-xl text-center shadow-inner min-w-[120px]">
+                    <span class="text-[9px] text-amber-500 block font-bold uppercase tracking-wide">Magic Score</span>
+                    <span id="house-points" class="text-sm font-black text-amber-400">0 XP</span>
+                </div>
+                <div class="bg-slate-900/90 border border-amber-600/30 px-5 py-2 rounded-xl text-center shadow-inner min-w-[100px]">
+                    <span class="text-[9px] text-amber-500 block font-bold uppercase tracking-wide">Clearance</span>
+                    <span id="stage-progress" class="text-sm font-black text-emerald-400">1 / 10</span>
+                </div>
+            </div>
+        </header>
+
+        <main id="map-view" class="flex-1 flex flex-col justify-start space-y-6">
+            <div class="w-full bg-amber-950/30 border border-amber-600/20 p-3 rounded-xl text-center backdrop-blur-sm">
+                <p id="dynamic-academy-quote" class="text-xs sm:text-sm text-amber-200/90 italic transition-all duration-300">
+                    "I solemnly swear that I am up to no digital good." Select an unlocked Castle Room to clear out the malicious dark hexes.
+                </p>
+            </div>
+
+            <div id="map-nodes-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 w-full pt-2">
+                </div>
+        </main>
+
+        <main id="quiz-view" class="hidden flex-1 flex items-center justify-center">
+            <div class="w-full max-w-lg bg-slate-950/95 border-2 border-amber-500 rounded-3xl p-6 shadow-2xl parchment-glow space-y-5">
+                <div class="border-b border-amber-600/30 pb-3 text-center">
+                    <h2 id="quiz-title" class="text-lg font-black text-amber-400">Room Mission</h2>
+                    <p id="quiz-subtitle" class="text-xs text-amber-300 italic mt-0.5"></p>
+                </div>
+
+                <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <div class="flex justify-between items-center text-[10px] text-amber-500/70 font-mono">
+                        <span id="question-counter">Challenge 1 of 3</span>
+                        <span class="animate-pulse">✨ ACTIVE SPELL MATRIX</span>
+                    </div>
+                    <p id="question-text" class="text-sm font-medium text-white leading-relaxed"></p>
+                    
+                    <div id="answers-container" class="flex flex-col gap-2.5 pt-1"></div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="showMapView()" class="text-[11px] text-amber-500/60 hover:text-amber-400 underline font-mono tracking-wider">← Escape back to Castle Map Dashboard</button>
+                </div>
+            </div>
+        </main>
+
+        <main id="victory-view" class="hidden flex-1 flex flex-col items-center justify-center text-center space-y-6 max-w-md mx-auto">
+            <span class="text-6xl block animate-bounce">🏰</span>
+            <h2 class="text-2xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-amber-200 to-yellow-500">ACADEMY GRADUATION COMPLETE!</h2>
+            <p class="text-xs text-amber-200/80 leading-relaxed">
+                You successfully detected every electronic trap, hardened your network access parameters, and evolved into an elite Security Master.
+            </p>
+            <div class="bg-slate-950 border-2 border-amber-500 p-5 rounded-2xl w-full shadow-2xl">
+                <span class="text-[10px] uppercase font-mono tracking-widest text-amber-500 block">Your True Wizarding Identity</span>
+                <span id="final-rank-card" class="text-lg font-black text-white block mt-0.5">CYBERWITCH / WIZARD 🧙✨</span>
+                <span id="final-score-card" class="text-xs text-amber-300 block mt-1 font-mono">Total Score Earned: 0 / 300 Points</span>
+            </div>
+            <button onclick="restartAcademy()" class="bg-amber-600 hover:bg-amber-500 text-slate-950 font-black px-6 py-2.5 rounded-xl text-xs uppercase tracking-widest transition-all shadow-lg">
+                Re-Enter Training Grounds 🔁
+            </button>
+        </main>
+
+    </div>
+
+    <footer class="w-full bg-slate-950 border-t border-amber-600/20 py-4 px-6 text-center flex flex-col sm:flex-row justify-between items-center text-[11px] font-mono text-slate-500 gap-2 relative z-10">
+        <div>🔒 Academy Shield Status: <span class="text-emerald-500 font-bold animate-pulse">ONLINE</span></div>
+        <div class="text-amber-600/70 font-semibold tracking-wider">© 2026 CyberWitch Mastery - Divya</div>
+        <div class="hidden sm:block">Protection Vector Matrix Active</div>
+    </footer>
+
+    <div id="spell-toast" class="fixed bottom-16 right-6 bg-amber-600 text-slate-950 font-black text-xs py-2 px-4 rounded-xl shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-10 border border-yellow-300 z-50">
+        Action processed!
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
