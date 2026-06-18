@@ -3,7 +3,7 @@
 An interactive, responsive front-end application designed to gamify **Cybersecurity Awareness Training**. This project bridges the gap between complex network vulnerabilities and end-user education by translating real-world digital threats into an immersive, academy-themed strategy map.
 
 ## 🚀 Live Demo
-👉 **[Click Here to Play the Live Game](YOUR_GITHUB_PAGES_LINK_HERE)**
+👉 **[Click Here to Play the Live Game](https://echo-divya.github.io/cyberwitch-academy/)**
 
 ---
 
